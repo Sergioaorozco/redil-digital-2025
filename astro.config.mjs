@@ -69,6 +69,18 @@ export default defineConfig({
         access: 'secret',
         optional: false,
         default: 'INFORM_VALID_KEY'
+      }),
+      TURSO_URL: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: false,
+        default: 'INFORM_VALID_KEY'
+      }),
+      TURSO_TOKEN: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: false,
+        default: 'INFORM_VALID_KEY'
       })
     }
   },

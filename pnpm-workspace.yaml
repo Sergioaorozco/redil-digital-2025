@@ -1,3 +1,9 @@
+allowBuilds:
+  '@firebase/util': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+  protobufjs: true
+  sharp: true
 onlyBuiltDependencies:
   - '@firebase/util'
   - '@tailwindcss/oxide'

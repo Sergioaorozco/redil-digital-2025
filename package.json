@@ -12,6 +12,7 @@
     "@astrojs/check": "^0.9.6",
     "@astrojs/react": "^4.4.2",
     "@astrojs/vercel": "^9.0.2",
+    "@libsql/client": "^0.18.0",
     "@radix-ui/react-accordion": "1.2.12",
     "@radix-ui/react-label": "^2.1.8",
     "@radix-ui/react-separator": "^1.1.8",
@@ -24,6 +25,7 @@
     "astro": "^5.16.6",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
+    "drizzle-orm": "^0.45.4",
     "embla-carousel-autoplay": "8.6.0",
     "embla-carousel-react": "8.6.0",
     "firebase": "12.1.0",
@@ -40,6 +42,7 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "drizzle-kit": "^0.31.11",
     "firebase-admin": "^13.6.0",
     "prettier": "3.7.4",
     "prettier-plugin-astro": "0.14.1",
