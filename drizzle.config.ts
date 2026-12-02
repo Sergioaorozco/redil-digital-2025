@@ -7,7 +7,7 @@ if (!tursoUrl) {
 }
 
 export default defineConfig({
-    schema: "./src/db/schema.ts",
+    schema: "./drizzle/schema.ts",
     out: "./drizzle",
     dialect: "turso",
     dbCredentials: {

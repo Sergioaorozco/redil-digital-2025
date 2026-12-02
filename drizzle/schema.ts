@@ -1,4 +1,4 @@
-import { sqliteTable, AnySQLiteColumn, check, text, integer } from "drizzle-orm/sqlite-core"
+import { sqliteTable, check, text, integer } from "drizzle-orm/sqlite-core"
   import { sql } from "drizzle-orm"
 
 export const redilEvents = sqliteTable("redil_events", {
@@ -14,7 +14,6 @@ export const redilEvents = sqliteTable("redil_events", {
 	updatedAt: integer("updated_at").notNull(),
 },
 (table) => [
-	check("redil_events_check_1", sql`status IN ('draft', 'published', 'cancelled', 'archived'`),
+	check("redil_events_check_1", sql`status IN ('draft', 'published', 'cancelled', 'archived')`),
 	check("redil_events_check_2", sql`ends_at IS NULL OR ends_at >= starts_at`),
 ]);
-
