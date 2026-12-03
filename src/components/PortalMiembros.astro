@@ -1,42 +1,40 @@
 ---
 const { userInfo } = Astro.locals;
-import { Clock, GraduationCap, Scale, UserCheck } from "lucide-react";
-import { DocumentTabs } from "@/components/react/DocumentTabs";
+import { Clock, GraduationCap, UserCheck, CheckCircle } from "lucide-react";
 import IconCard from "@/components/shared/IconCard.astro";
 import { Modal } from "@/components/ui/modal";
 import QuickInfo from "@/components/shared/QuickInfo.astro";
 import Notification from "./shared/Notification.astro";
 
-const memberLinks = [
-  {
+const memberLinks = {
+  courses: {
     title: "Mis Cursos",
     href: "/miembros/cursos",
     icon: GraduationCap,
     description: "Accede a tus cursos y gestiona tus certificados.",
     disabled: true,
   },
-  {
-    title: "Documentos Oficiales",
-    href: "/miembros/estatutos",
-    icon: Scale,
-    description: "Consulta los documentos oficiales del Redil Laureles.",
+  events: {
+    title: "Eventos",
+    href: "/miembros/eventos",
+    icon: CheckCircle,
+    description: "Revisa, Crea y modifica los próximos eventos",
+    disabled: false,
   },
-  {
+  assemblies: {
     title: "Asambleas",
     href: "/miembros/asambleas",
     icon: UserCheck,
     description: "Consulta información sobre las asambleas del Redil Laureles.",
-  },
-];
+  } 
+};
 
-const documentosAsamblea = [
-  {
+const documentosAsamblea = {
     title: "Carta de Delegación de Voto",
     url: "https://docs.google.com/document/d/1b5b8ERhDvidbwUIlFhIk2aAixRG58sO4WYi667WMOu8/edit?usp=sharing",
     action: "Abrir",
     description: "Documento en Google Docs para descargar",
-  },
-];
+}
 ---
 
 <main class="px-5 md:px-0 max-w-7xl mx-auto flex flex-col gap-8 mt-12 mb-20">
@@ -61,32 +59,29 @@ const documentosAsamblea = [
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <!-- Cursos -->
       <IconCard
-        title={memberLinks[0].title}
-        icon={memberLinks[0].icon}
-        href={memberLinks[0].href}
-        description={memberLinks[0].description}
+        title={memberLinks.courses.title}
+        icon={memberLinks.courses.icon}
+        href={memberLinks.courses.href}
+        description={memberLinks.courses.description}
         disabled={true}
       />
 
-      <!-- Estatutos -->
-      <Modal client:visible header="Documentos Oficiales">
-        <div slot="trigger">
-          <IconCard
-            title={memberLinks[1].title}
-            icon={memberLinks[1].icon}
-            description={memberLinks[1].description}
-          />
-        </div>
-        <DocumentTabs client:visible />
-      </Modal>
+      <!-- Eventos -->
+      <IconCard
+        title={memberLinks.events.title}
+        icon={memberLinks.events.icon}
+        href={memberLinks.events.href}
+        description={memberLinks.events.description}
+        disabled={memberLinks.events.disabled}
+      />
 
       <!-- Asambleas -->
       <Modal client:visible header="Próxima Asamblea">
         <div slot="trigger">
           <IconCard
-            title={memberLinks[2].title}
-            icon={memberLinks[2].icon}
-            description={memberLinks[2].description}
+            title={memberLinks.assemblies.title}
+            icon={memberLinks.assemblies.icon}
+            description={memberLinks.assemblies.description}
           />
         </div>
 
@@ -104,10 +99,10 @@ const documentosAsamblea = [
         </Notification>
         <div class="flex flex-col gap-3 mt-4">
           <QuickInfo
-            label={documentosAsamblea[0].title}
-            url={documentosAsamblea[0].url}
-            action={documentosAsamblea[0].action}
-            description={documentosAsamblea[0].description}
+            label={documentosAsamblea.title}
+            url={documentosAsamblea.url}
+            action={documentosAsamblea.action}
+            description={documentosAsamblea.description}
           />
         </div>
       </Modal>
