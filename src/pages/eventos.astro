@@ -5,11 +5,14 @@ import type { Event } from "@/types/eventsTypes";
 import bazar2025 from "@/images/iglesia/bazar-2025.webp";
 import { Image } from "astro:assets";
 import { actions } from "astro:actions";
+import { getUpcomingEvents } from "@/utils/events";
 
 const { data, error } = await Astro.callAction(
   actions.getEventsFromDatabaseAction,
   {},
 );
+
+const upcomingEvents = getUpcomingEvents(data ?? []);
 
 const todayDate = new Date();
 todayDate.setHours(0, 0, 0, 0);
@@ -27,24 +30,7 @@ const isSoon = (eventDate: Date) => {
   return eventDate >= todayDate && eventDate <= limit;
 };
 
-const events: Event[] = (data ?? []).map((event) => {
-  const date = new Date(event.startsAt * 1000);
 
-  return {
-    title: event.title,
-    description: event.description ?? "",
-    date,
-    time: date.toLocaleTimeString("es-CO", {
-      timeZone: "America/Bogota",
-      hour: "numeric",
-      minute: "2-digit",
-    }),
-  };
-});
-
-const upcomingEvents = events
-  .filter((event) => event.date >= todayDate)
-  .sort((a, b) => a.date.getTime() - b.date.getTime());
 
 ---
 

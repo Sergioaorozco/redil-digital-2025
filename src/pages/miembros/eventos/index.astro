@@ -1,28 +1,11 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { getUpcomingEvents } from "@/utils/events";
 import { actions } from "astro:actions";
 
 const { data, error } = await Astro.callAction(actions.getEventsFromDatabaseAction, {})
-const todayDate = new Date();
-todayDate.setHours(0, 0, 0, 0);
 
-const events = (data ?? [])
-  .map((event) => {
-    const date = new Date(event.startsAt * 1000);
-
-    return {
-      ...event,
-      date,
-      time: date.toLocaleTimeString("es-CO", {
-        timeZone: "America/Bogota",
-        hour: "numeric",
-        minute: "2-digit",
-      }),
-    };
-  })
-  .filter((event) => event.date >= todayDate)
-  .sort((a, b) => a.date.getTime() - b.date.getTime());
-
+const events = getUpcomingEvents(data ?? []);
 /**
  *
  * Returns true if the event date is this week.
@@ -30,8 +13,11 @@ const events = (data ?? [])
  * @returns boolean
  */
 const isSoon = (eventDate: Date) => {
-  const limit = new Date(todayDate);
-  limit.setDate(todayDate.getDate() + 7);
+  let todayDate = new Date();
+  todayDate.setHours(0,0,0,0);
+  
+  const limit = new Date(eventDate);
+  limit.setDate(eventDate.getDate() + 7);
   limit.setHours(23, 59, 59, 999);
   return eventDate >= todayDate && eventDate <= limit;
 };
