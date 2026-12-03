@@ -1,0 +1,45 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { actions } from "astro:actions";
+
+---
+
+<Layout pageTitle="Nuevo Evento">
+  <main>
+    <form class="flex flex-col gap-2 justify-center wrapper" method="post" action={actions.createEventAction} id="create-event-form">
+        <input required class="selection:bg-primary selection:text-primary-foreground border-input py-4 bg-gray px-4" type="text" name="title" id="event-create-title" placeholder="Título del evento">
+        <input class="selection:bg-primary selection:text-primary-foreground border-input py-4 bg-gray px-4" type="text" name="description" id="event-create-description" placeholder="Detalles del evento">
+        <input required class="selection:bg-primary selection:text-primary-foreground border-input py-4 bg-gray px-4" type="datetime-local" name="startsAt" id="event-create-starts-at" placeholder="">
+        <input class="selection:bg-primary selection:text-primary-foreground border-input py-4 bg-gray px-4" type="datetime-local" name="endsAt" id="event-create-starts-at" placeholder="">
+        <button type="submit" class="min-w-24 bg-primary-title text-primary-foreground py-4 px-4 rounded-xl font-semibold">Crear Evento</button>
+    </form>
+  </main>
+</Layout>
+
+
+<script>
+    import { actions } from "astro:actions";
+    import { toast } from "sonner";
+0
+    const form = document.querySelector<HTMLFormElement>("#create-event-form");
+
+    form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(form);
+        const startsAtValue = formData.get("startsAt");
+        const endsAtVaslue = formData.get("endsAt");
+
+
+        const { error } = await actions.createEventAction(formData);
+
+        if (error) {
+            toast.error(error.message);
+            return;
+        }
+
+        toast.success("Evento creado exitosamente");
+        form.reset();
+    })
+
+</script>
