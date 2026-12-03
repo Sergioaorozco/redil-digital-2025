@@ -3,12 +3,25 @@ import Layout from "@/layouts/Layout.astro";
 import { actions } from "astro:actions";
 
 const { data, error } = await Astro.callAction(actions.getEventsFromDatabaseAction, {})
-const events = data ?? [];
-
-
-// Helper Contant to get today date
 const todayDate = new Date();
-todayDate.setHours(0, 0, 0, 0);s
+todayDate.setHours(0, 0, 0, 0);
+
+const events = (data ?? [])
+  .map((event) => {
+    const date = new Date(event.startsAt * 1000);
+
+    return {
+      ...event,
+      date,
+      time: date.toLocaleTimeString("es-CO", {
+        timeZone: "America/Bogota",
+        hour: "numeric",
+        minute: "2-digit",
+      }),
+    };
+  })
+  .filter((event) => event.date >= todayDate)
+  .sort((a, b) => a.date.getTime() - b.date.getTime());
 
 /**
  *
@@ -26,15 +39,20 @@ const isSoon = (eventDate: Date) => {
 
 <Layout pageTitle="Eventos">
   <main class="wrapper">
-      <ul>
-          {events.map(({ title, endsAt, description, startsAt }) => (
+      {error ? (
+        <p>No se pudieron cargar los eventos.</p>
+      ) : !events.length ? (
+        <p>No hay eventos próximos por el momento.</p>
+      ) : (
+        <ul>
+          {events.map(({ title, description, date, time }) => (
             <li class="bg-muted/30 hover:bg-muted/50 text-foreground rounded-2xl flex flex-row gap-x-3 p-4 border border-border relative">
               <div class="flex flex-row justify-between gap-2 w-full h-full">
                 <div class="flex flex-row items-center gap-3">
                   <span
                     class:list={[
                       "w-1 self-stretch shrink-0 rounded min-h-[40px]",
-                      isSoon(startsAt)
+                      isSoon(date)
                         ? "bg-green-600 animate-pulse"
                         : "bg-yellow-600/40",
                     ]}
@@ -43,11 +61,12 @@ const isSoon = (eventDate: Date) => {
                     <h3 class="font-bold tracking-wider">{title}</h3>
                     <span>
                       <p class="text-muted-foreground font-bold capitalize mb-5">
-                        {startsAt.toLocaleDateString("es-ES", {
+                        {date.toLocaleDateString("es-CO", {
                           day: "numeric",
                           weekday: "long",
                           month: "long",
                           year: "numeric",
+                          timeZone: "America/Bogota",
                         })}
                       </p>
                       <p class="text-muted-foreground text-pretty mt-1">
@@ -67,6 +86,7 @@ const isSoon = (eventDate: Date) => {
               )}
             </li>
           ))}
-      </ul>
+        </ul>
+      )}
   </main>
 </Layout>
