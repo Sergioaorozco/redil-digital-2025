@@ -4,9 +4,10 @@ import type { Event } from "@/types/eventsTypes";
 interface Props {
   event: Event;
   locale?: string;
+  canManage?: boolean;
 }
 
-const { event, locale = "es-CO" } = Astro.props;
+const { event, locale = "es-CO", canManage = false } = Astro.props;
 const today = new Date();
 today.setHours(0, 0, 0, 0);
 
@@ -56,5 +57,23 @@ const isSoon = event.date >= today && event.date <= soonLimit;
     <span class="text-xs w-fit text-muted-foreground self-start shrink-0 px-2 py-1 rounded-lg bg-muted/70 -mt-1">
       Próximamente
     </span>
+  )}
+  {canManage && (
+    <div class="flex gap-2 self-start">
+      <a
+        href={`/miembros/eventos/${event.id}/edit`}
+        aria-label={`Editar ${event.title}`}
+      >
+        Edit
+      </a>
+      <button
+        type="button"
+        data-archive-event
+        data-event-id={event.id}
+        aria-label={`Archivar ${event.title}`}
+      >
+        Archive
+      </button>
+    </div>
   )}
 </div>

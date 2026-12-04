@@ -4,6 +4,8 @@ import EventCard from "@/components/shared/EventCard.astro";
 import { getUpcomingEvents } from "@/utils/events";
 import { actions } from "astro:actions";
 
+const { isLoggedIn } = Astro.locals;
+
 const { data, error } = await Astro.callAction(
   actions.getEventsFromDatabaseAction,
   {},
@@ -23,9 +25,7 @@ const events = getUpcomingEvents(data ?? []);
         <ul>
           {events.map((event) => (
             <li>
-              <a class="block" href={`/miembros/eventos/${event.id}/edit`}>
-                <EventCard event={event} />
-              </a>
+              <EventCard canManage={isLoggedIn} event={event} />
             </li>
           ))}
         </ul>
@@ -33,3 +33,35 @@ const events = getUpcomingEvents(data ?? []);
     }
   </main>
 </Layout>
+
+<script>
+  import { actions } from "astro:actions";
+  import { toast } from "sonner";
+
+  const archiveButtons = document.querySelectorAll<HTMLButtonElement>(
+    "[data-archive-event]",
+  );
+
+  archiveButtons.forEach((button) => {
+    button.addEventListener("click", async () => {
+      const id = button.dataset.eventId;
+
+      if (!id || !window.confirm("¿Archivar este evento?")) {
+        return;
+      }
+
+      button.disabled = true;
+
+      const { error } = await actions.archiveEventAction({ id });
+
+      if (error) {
+        toast.error(error.message);
+        button.disabled = false;
+        return;
+      }
+
+      toast.success("Evento archivado exitosamente");
+      button.closest("li")?.remove();
+    });
+  });
+</script>
