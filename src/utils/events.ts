@@ -1,6 +1,7 @@
 import type { Event } from "@/types/eventsTyps";
 
 type DatabaseEvent = {
+    id: string;
     title: string;
     description: string | null;
     startsAt: number;
@@ -15,8 +16,9 @@ export function getUpcomingEvents(databseEvents: DatabaseEvent[]): Event[] {
             const date = new Date(event.startsAt * 1000)
 
             return {
+                id: event.id,
                 title: event.title,
-                description: event.description ? "",
+                description: event.description ?? "",
                 date,
                 time: date.toLocaleTimeString("es-CO", {
                     timeZone: COLOMBIA_TIME_ZONE,
