@@ -1,6 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import { Clock, CalendarRangeIcon } from "lucide-react";
+import { CalendarRangeIcon } from "lucide-react";
 import EventCard from "@/components/shared/EventCard.astro";
 import bazar2025 from "@/images/iglesia/bazar-2025.webp";
 import { Image } from "astro:assets";
@@ -8,7 +8,7 @@ import { actions } from "astro:actions";
 import { getUpcomingEvents } from "@/utils/events";
 
 const { data, error } = await Astro.callAction(
-  actions.getEventsFromDatabaseAction,
+  actions.getPublishedEventsAction,
   {},
 );
 

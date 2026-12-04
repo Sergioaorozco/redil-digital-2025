@@ -2,9 +2,9 @@ import { loginUser, signOutAction, updatePasswordAction, updateProfileAction } f
 import {
     archiveEventAction,
     createEventAction,
-    getEvents,
-    getEventsFromDatabaseAction,
+    getAllEventsAction,
     updateEventAction,
+    getPublishedEventsAction
 } from "@/actions/events";
 
 export const server = {
@@ -12,9 +12,9 @@ export const server = {
     signOutAction,
     updatePasswordAction,
     updateProfileAction,
-    getEvents,
     createEventAction,
-    getEventsFromDatabaseAction,
+    getAllEventsAction,
     updateEventAction,
     archiveEventAction,
+    getPublishedEventsAction
 }

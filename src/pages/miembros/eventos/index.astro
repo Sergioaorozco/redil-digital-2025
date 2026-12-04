@@ -7,7 +7,7 @@ import { actions } from "astro:actions";
 const { isLoggedIn } = Astro.locals;
 
 const { data, error } = await Astro.callAction(
-  actions.getEventsFromDatabaseAction,
+  actions.getAllEventsAction,
   {},
 );
 

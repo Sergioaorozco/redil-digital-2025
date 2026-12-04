@@ -1,10 +1,14 @@
 import { ActionError, defineAction } from "astro:actions";
 import { getEvents } from "@/services/events/get-event.services";
+import { getValidSession } from "@/utils/auth-utils";
 import { z } from "astro:schema";
 
-export const getEventsFromDatabaseAction = defineAction({
+export const getAllEventsAction = defineAction({
     input: z.object({}),
-    handler: async() => {
+    handler: async(_, { cookies }) => {
+        // The members page may display drafts, so validate the session here.
+        await getValidSession(cookies);
+
         try {
             return await getEvents();
         } catch {

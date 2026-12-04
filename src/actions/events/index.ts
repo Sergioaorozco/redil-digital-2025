@@ -1,5 +1,5 @@
-export * from "./getEvents.actions.tsx";
 export * from "./createEvent.action";
-export * from "./getEventsFromDB.action";
+export * from "./getAllEvents.action";
 export * from "./updateEvent.action";
 export * from "./archiveEvent.action";
+export * from "./getPublishedEvents.action.ts";
