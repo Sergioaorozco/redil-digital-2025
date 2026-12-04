@@ -1,0 +1,67 @@
+---
+import type { EventFormValues } from "@/types/eventsTypes";
+
+interface Props {
+  initialValues?: Partial<EventFormValues>;
+  submitLabel: string;
+}
+
+const { initialValues = {}, submitLabel } = Astro.props;
+
+const values: EventFormValues = {
+  title: "",
+  description: "",
+  startsAt: "",
+  endsAt: "",
+  ...initialValues,
+};
+---
+
+<form
+  class="flex flex-col gap-2 justify-center wrapper"
+  method="post"
+  id="create-event-form"
+>
+  { values.id && (
+    <input type="hidden" name="id" value={values.id}   /> 
+  )}
+  <input
+    required
+    class="selection:bg-primary selection:text-primary-foreground border-input py-4 bg-gray px-4"
+    type="text"
+    name="title"
+    id="event-create-title"
+    placeholder="Título del evento"
+    value={values.title}
+  />
+  <input
+    class="selection:bg-primary selection:text-primary-foreground border-input py-4 bg-gray px-4"
+    type="text"
+    name="description"
+    value={values.description}
+    id="event-create-description"
+    placeholder="Detalles del evento"
+  />
+  <input
+    required
+    class="selection:bg-primary selection:text-primary-foreground border-input py-4 bg-gray px-4"
+    type="datetime-local"
+    name="startsAt"
+    id="event-create-starts-at"
+    placeholder=""
+    value={values.startsAt}
+  />
+  <input
+    class="selection:bg-primary selection:text-primary-foreground border-input py-4 bg-gray px-4"
+    type="datetime-local"
+    name="endsAt"
+    id="event-create-starts-at"
+    placeholder=""
+    value={values.endsAt}
+  />
+  <button
+    type="submit"
+    class="min-w-24 bg-primary-title text-primary-foreground py-4 px-4 rounded-xl font-semibold"
+    >{submitLabel}</button
+  >
+</form>
