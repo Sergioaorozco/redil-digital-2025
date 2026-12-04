@@ -1,4 +1,5 @@
 ---
+import { Archive, Pencil } from "lucide-react";
 import type { Event } from "@/types/eventsTypes";
 
 interface Props {
@@ -20,10 +21,10 @@ const isSoon = event.date >= today && event.date <= soonLimit;
 
 <div
   class:list={[
-    "bg-muted/30 hover:bg-muted/50 text-foreground rounded-2xl flex flex-row gap-x-3 p-4 border border-border relative",
+    "bg-muted/30 hover:bg-muted/50 text-foreground rounded-2xl flex flex-col sm:flex-row gap-3 p-4 border border-border relative",
   ]}
 >
-  <div class="flex flex-row justify-between gap-2 w-full h-full">
+  <div class="flex flex-row justify-between gap-2 w-full min-w-0">
     <div class="flex flex-row items-center gap-3">
       <span
         class:list={[
@@ -59,20 +60,26 @@ const isSoon = event.date >= today && event.date <= soonLimit;
     </span>
   )}
   {canManage && (
-    <div class="flex gap-2 self-start">
+    <div class="flex gap-2 self-end sm:self-start shrink-0">
       <a
         href={`/miembros/eventos/${event.id}/edit`}
+        class="inline-flex size-10 sm:w-auto items-center justify-center gap-2 rounded-md border border-border bg-background px-3 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        title="Editar evento"
         aria-label={`Editar ${event.title}`}
       >
-        Edit
+        <Pencil className="size-4" aria-hidden="true" />
+        <span class="hidden sm:inline">Editar</span>
       </a>
       <button
         type="button"
         data-archive-event
         data-event-id={event.id}
+        class="inline-flex size-10 sm:w-auto items-center justify-center gap-2 rounded-md border border-destructive/30 bg-background px-3 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive"
+        title="Archivar evento"
         aria-label={`Archivar ${event.title}`}
       >
-        Archive
+        <Archive className="size-4" aria-hidden="true" />
+        <span class="hidden sm:inline">Archivar</span>
       </button>
     </div>
   )}

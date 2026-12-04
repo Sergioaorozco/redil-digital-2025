@@ -36,6 +36,7 @@ const events = getUpcomingEvents(data ?? []);
 
 <script>
   import { actions } from "astro:actions";
+  import { Confirm } from "notiflix";
   import { toast } from "sonner";
 
   const archiveButtons = document.querySelectorAll<HTMLButtonElement>(
@@ -43,25 +44,42 @@ const events = getUpcomingEvents(data ?? []);
   );
 
   archiveButtons.forEach((button) => {
-    button.addEventListener("click", async () => {
+    button.addEventListener("click", () => {
       const id = button.dataset.eventId;
 
-      if (!id || !window.confirm("¿Archivar este evento?")) {
+      if (!id) {
         return;
       }
 
-      button.disabled = true;
+      Confirm.show(
+        "Archivar evento",
+        "¿Estás seguro de que quieres archivar este evento?",
+        "Archivar",
+        "Cancelar",
+        () => {
+          void archiveEvent(button, id);
+        },
+      );
+    });
+  });
 
+  async function archiveEvent(button: HTMLButtonElement, id: string) {
+    button.disabled = true;
+
+    try {
       const { error } = await actions.archiveEventAction({ id });
 
       if (error) {
-        toast.error(error.message);
+        toast.error(`Error al archivar el evento: ${error.message}`);
         button.disabled = false;
         return;
       }
 
       toast.success("Evento archivado exitosamente");
       button.closest("li")?.remove();
-    });
-  });
+    } catch {
+      toast.error("Error al archivar el evento");
+      button.disabled = false;
+    }
+  }
 </script>

@@ -3,6 +3,7 @@ import {
     archiveEventAction,
     createEventAction,
     getAllEventsAction,
+    getEventByIdAction,
     updateEventAction,
     getPublishedEventsAction
 } from "@/actions/events";
@@ -14,6 +15,7 @@ export const server = {
     updateProfileAction,
     createEventAction,
     getAllEventsAction,
+    getEventByIdAction,
     updateEventAction,
     archiveEventAction,
     getPublishedEventsAction
