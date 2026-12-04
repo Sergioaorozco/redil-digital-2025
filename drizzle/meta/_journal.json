@@ -8,6 +8,13 @@
       "when": 1796242048595,
       "tag": "0000_redundant_the_initiative",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796423644113,
+      "tag": "0001_secret_blink",
+      "breakpoints": true
     }
   ]
 }

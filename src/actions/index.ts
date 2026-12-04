@@ -1,5 +1,11 @@
 import { loginUser, signOutAction, updatePasswordAction, updateProfileAction } from '@/actions/auth';
-import { createEventAction, getEvents, getEventsFromDatabaseAction } from "@/actions/events";
+import {
+    archiveEventAction,
+    createEventAction,
+    getEvents,
+    getEventsFromDatabaseAction,
+    updateEventAction,
+} from "@/actions/events";
 
 export const server = {
     loginUser,
@@ -8,5 +14,7 @@ export const server = {
     updateProfileAction,
     getEvents,
     createEventAction,
-    getEventsFromDatabaseAction
+    getEventsFromDatabaseAction,
+    updateEventAction,
+    archiveEventAction,
 }

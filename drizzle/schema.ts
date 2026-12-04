@@ -10,6 +10,8 @@ export const redilEvents = sqliteTable("redil_events", {
 	status: text().default("draft").notNull(),
 	createdBy: text("created_by").notNull(),
 	modifiedBy: text("modified_by"),
+	archivedBy: text("archived_by"),
+	archivedAt: integer("archived_at"),
 	createdAt: integer("created_at").notNull(),
 	updatedAt: integer("updated_at").notNull(),
 },
