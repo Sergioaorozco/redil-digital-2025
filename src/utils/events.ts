@@ -1,4 +1,4 @@
-import type { Event } from "@/types/eventsTyps";
+import type { Event } from "@/types/eventsTypes";
 
 type DatabaseEvent = {
     id: string;
