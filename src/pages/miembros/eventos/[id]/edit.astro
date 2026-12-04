@@ -1,8 +1,48 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import EventForm from "@/components/shared/EventForm.astro";
+import { actions } from "astro:actions";
+
+const { id } = Astro.params;
+
+if (!id) {
+  return Astro.redirect("/miembros/eventos");
+}
+
+const { data: event, error } = await Astro.callAction(
+  actions.getEventByIdAction,
+  { id },
+);
+
+if (error || !event) {
+  return Astro.redirect("/miembros/eventos");
+}
+
+const toDatetimeLocal = (timestamp: number | null) => {
+  if (timestamp === null) return "";
+
+  return new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "America/Bogota",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  })
+    .format(new Date(timestamp * 1000))
+    .replace(" ", "T");
+};
+
+const initialValues = {
+  id: event.id,
+  title: event.title,
+  description: event.description ?? "",
+  startsAt: toDatetimeLocal(event.startsAt),
+  endsAt: toDatetimeLocal(event.endsAt),
+};
 ---
 
 <Layout pageTitle="Editar Evento">
-    <EventForm submitLabel="Editar Evento"></EventForm>
+  <EventForm initialValues={initialValues} submitLabel="Editar Evento" />
 </Layout>
