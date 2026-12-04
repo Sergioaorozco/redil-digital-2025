@@ -1,7 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { Clock, CalendarRangeIcon } from "lucide-react";
-import type { Event } from "@/types/eventsTypes";
+import EventCard from "@/components/shared/EventCard.astro";
 import bazar2025 from "@/images/iglesia/bazar-2025.webp";
 import { Image } from "astro:assets";
 import { actions } from "astro:actions";
@@ -13,24 +13,6 @@ const { data, error } = await Astro.callAction(
 );
 
 const upcomingEvents = getUpcomingEvents(data ?? []);
-
-const todayDate = new Date();
-todayDate.setHours(0, 0, 0, 0);
-
-/**
- *
- * Returns true if the event date is this week.
- * @param eventDate
- * @returns boolean
- */
-const isSoon = (eventDate: Date) => {
-  const limit = new Date(todayDate);
-  limit.setDate(todayDate.getDate() + 7);
-  limit.setHours(23, 59, 59, 999);
-  return eventDate >= todayDate && eventDate <= limit;
-};
-
-
 
 ---
 
@@ -55,45 +37,9 @@ const isSoon = (eventDate: Date) => {
     ) : (
       <section class="w-full flex-responsive px-5 md:px-0 max-w-7xl mx-auto gap-5">
         <ul class="w-full md:w-1/2 flex flex-col gap-3 relative">
-          {upcomingEvents.map(({ title, date, description, time }: Event) => (
-            <li class="bg-muted/30 hover:bg-muted/50 text-foreground rounded-2xl flex flex-row gap-x-3 p-4 border border-border relative">
-              <div class="flex flex-row justify-between gap-2 w-full h-full">
-                <div class="flex flex-row items-center gap-3">
-                  <span
-                    class:list={[
-                      "w-1 self-stretch shrink-0 rounded min-h-[40px]",
-                      isSoon(date)
-                        ? "bg-green-600 animate-pulse"
-                        : "bg-yellow-600/40",
-                    ]}
-                  />
-                  <div class="text-xs">
-                    <h3 class="font-bold tracking-wider">{title}</h3>
-                    <span>
-                      <p class="text-muted-foreground font-bold capitalize mb-5">
-                        {date.toLocaleDateString("es-ES", {
-                          day: "numeric",
-                          weekday: "long",
-                          month: "long",
-                          year: "numeric",
-                          timeZone: "America/Bogota",
-                        })}
-                      </p>
-                      <p class="text-muted-foreground text-pretty mt-1">
-                        Hora: {time}
-                      </p>
-                      <p class="text-muted-foreground text-pretty mt-1">
-                        {description}
-                      </p>
-                    </span>
-                  </div>
-                </div>
-              </div>
-              {isSoon(date) && (
-                <span class="text-xs w-fit text-muted-foreground self-start shrink-0 px-2 py-1 rounded-lg bg-muted/70 -mt-1">
-                  Próximamente
-                </span>
-              )}
+          {upcomingEvents.map((event) => (
+            <li>
+              <EventCard event={event} locale="es-ES" />
             </li>
           ))}
         </ul>

@@ -1,0 +1,60 @@
+---
+import type { Event } from "@/types/eventsTypes";
+
+interface Props {
+  event: Event;
+  locale?: string;
+}
+
+const { event, locale = "es-CO" } = Astro.props;
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+const soonLimit = new Date(today);
+soonLimit.setDate(today.getDate() + 7);
+soonLimit.setHours(23, 59, 59, 999);
+
+const isSoon = event.date >= today && event.date <= soonLimit;
+---
+
+<div
+  class:list={[
+    "bg-muted/30 hover:bg-muted/50 text-foreground rounded-2xl flex flex-row gap-x-3 p-4 border border-border relative",
+  ]}
+>
+  <div class="flex flex-row justify-between gap-2 w-full h-full">
+    <div class="flex flex-row items-center gap-3">
+      <span
+        class:list={[
+          "w-1 self-stretch shrink-0 rounded min-h-[40px]",
+          isSoon ? "bg-green-600 animate-pulse" : "bg-yellow-600/40",
+        ]}
+      />
+      <div class="text-xs">
+        <h3 class="font-bold tracking-wider">{event.title}</h3>
+        <span>
+          <p class="text-muted-foreground font-bold capitalize mb-5">
+            {event.date.toLocaleDateString(locale, {
+              day: "numeric",
+              weekday: "long",
+              month: "long",
+              year: "numeric",
+              timeZone: "America/Bogota",
+            })}
+          </p>
+          <p class="text-muted-foreground text-pretty mt-1">
+            Hora: {event.time}
+          </p>
+          <p class="text-muted-foreground text-pretty mt-1">
+            {event.description}
+          </p>
+        </span>
+      </div>
+    </div>
+  </div>
+  {isSoon && (
+    <span class="text-xs w-fit text-muted-foreground self-start shrink-0 px-2 py-1 rounded-lg bg-muted/70 -mt-1">
+      Próximamente
+    </span>
+  )}
+</div>
