@@ -1,5 +1,5 @@
 ---
-import { EventForm } from "@/components/shared/EventForm.astro";
+import EventForm from "@/components/shared/EventForm.astro";
 import Layout from "@/layouts/Layout.astro";
 ---
 
@@ -20,10 +20,6 @@ import Layout from "@/layouts/Layout.astro";
         event.preventDefault();
 
         const formData = new FormData(form);
-        const startsAtValue = formData.get("startsAt");
-        const endsAtVaslue = formData.get("endsAt");
-
-
         const { error } = await actions.createEventAction(formData);
 
         if (error) {
