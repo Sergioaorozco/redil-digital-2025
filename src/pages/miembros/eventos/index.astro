@@ -3,6 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import EventCard from "@/components/shared/EventCard.astro";
 import { getUpcomingEvents } from "@/utils/events";
 import { actions } from "astro:actions";
+import Button from "@/components/shared/Button.astro";
 
 const { isLoggedIn } = Astro.locals;
 
@@ -31,6 +32,15 @@ const events = getUpcomingEvents(data ?? []);
         </ul>
       )
     }
+    <div class="mt-8 flex justify-end">
+      <Button
+        variant="link"
+        href="/miembros/eventos/create"
+        class="rounded-xl bg-primary-title px-5 py-3 font-semibold text-primary-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary-title-hover hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-title/25"
+      >
+        Crear evento
+      </Button>
+    </div>
   </main>
 </Layout>
 

@@ -19,71 +19,106 @@ const values: EventFormValues = {
 ---
 
 <form
-  class="flex flex-col gap-2 justify-center wrapper"
+  class="wrapper flex w-full max-w-3xl flex-col gap-6 rounded-2xl border border-border bg-card p-5 shadow-sm md:p-8"
   method="post"
   id="create-event-form"
 >
   {values.id && <input type="hidden" name="id" value={values.id} />}
-  <input
-    required
-    class="selection:bg-primary selection:text-primary-foreground border-input py-4 bg-gray px-4"
-    type="text"
-    name="title"
-    id="event-create-title"
-    placeholder="Título del evento"
-    value={values.title}
-  />
-  <input
-    class="selection:bg-primary selection:text-primary-foreground border-input py-4 bg-gray px-4"
-    type="text"
-    name="description"
-    value={values.description}
-    id="event-create-description"
-    placeholder="Detalles del evento"
-  />
-  <input
-    required
-    class="selection:bg-primary selection:text-primary-foreground border-input py-4 bg-gray px-4"
-    type="datetime-local"
-    name="startsAt"
-    id="event-create-starts-at"
-    placeholder=""
-    value={values.startsAt}
-  />
-  <input
-    class="selection:bg-primary selection:text-primary-foreground border-input py-4 bg-gray px-4"
-    type="datetime-local"
-    name="endsAt"
-    id="event-create-starts-at"
-    placeholder=""
-    value={values.endsAt}
-  />
+  <div class="flex flex-col gap-1">
+    <p class="text-sm font-semibold uppercase tracking-[0.16em] text-primary-title">
+      Detalles del evento
+    </p>
+    <p class="text-sm text-muted-foreground">
+      Completa la información para que la comunidad pueda encontrarlo fácilmente.
+    </p>
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <label for="event-create-title" class="text-sm font-semibold text-foreground">
+      Título del evento
+    </label>
+    <input
+      required
+      class="w-full rounded-xl border-2 border-input bg-background px-4 py-3 text-foreground shadow-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary-title focus:ring-4 focus:ring-primary-title/15 selection:bg-primary selection:text-primary-foreground"
+      type="text"
+      name="title"
+      id="event-create-title"
+      placeholder="Ej. Reunión de jóvenes"
+      value={values.title}
+    />
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <label for="event-create-description" class="text-sm font-semibold text-foreground">
+      Descripción <span class="font-normal text-muted-foreground">(opcional)</span>
+    </label>
+    <textarea
+      class="min-h-28 w-full resize-y rounded-xl border-2 border-input bg-background px-4 py-3 text-foreground shadow-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary-title focus:ring-4 focus:ring-primary-title/15 selection:bg-primary selection:text-primary-foreground"
+      name="description"
+      id="event-create-description"
+      placeholder="Agrega detalles, lugar o indicaciones"
+    >{values.description}</textarea>
+  </div>
+
+  <div class="grid gap-5 md:grid-cols-2">
+    <div class="flex flex-col gap-2">
+      <label for="event-create-starts-at" class="text-sm font-semibold text-foreground">
+        Fecha y hora de inicio
+      </label>
+      <input
+        required
+        class="w-full rounded-xl border-2 border-input bg-background px-4 py-3 text-foreground shadow-sm outline-none transition-colors focus:border-primary-title focus:ring-4 focus:ring-primary-title/15"
+        type="datetime-local"
+        name="startsAt"
+        id="event-create-starts-at"
+        value={values.startsAt}
+      />
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="event-create-ends-at" class="text-sm font-semibold text-foreground">
+        Fecha y hora de finalización <span class="font-normal text-muted-foreground">(opcional)</span>
+      </label>
+      <input
+        class="w-full rounded-xl border-2 border-input bg-background px-4 py-3 text-foreground shadow-sm outline-none transition-colors focus:border-primary-title focus:ring-4 focus:ring-primary-title/15"
+        type="datetime-local"
+        name="endsAt"
+        id="event-create-ends-at"
+        value={values.endsAt}
+      />
+    </div>
+  </div>
+
   <!-- Different interfaces for Create/Edit Event -->
   {
     values.id ? (
-      <Button
-        type="submit"
-        class="min-w-24 bg-primary-title text-primary-foreground py-4 px-4 rounded-xl font-semibold"
-      >
-        {submitLabel}
-      </Button>
+      <div class="flex justify-end border-t border-border pt-6">
+        <Button
+          type="submit"
+          class="w-full rounded-xl bg-primary-title px-5 py-3 font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-title-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-title/25 sm:w-auto"
+        >
+          {submitLabel}
+        </Button>
+      </div>
     ) : (
-      <Button
-        type="submit"
-        name="intent"
-        value="publish"
-        class="min-w-24 bg-primary-title text-primary-foreground py-4 px-4 rounded-xl font-semibold"
-      >
-        Crear y publicar Evento
-      </Button>
-      <Button
-        type="submit"
-        name="intent"
-        value="draft"
-        class="min-w-24 bg-primary-title text-primary-foreground py-4 px-4 rounded-xl font-semibold"
-      >
-        Guardar como borrador
-      </Button>
+      <div class="flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:justify-end">
+        <Button
+          type="submit"
+          name="intent"
+          value="draft"
+          class="w-full rounded-xl border-2 border-border bg-transparent px-5 py-3 font-semibold text-foreground transition-colors hover:border-primary-title/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-title/15 sm:w-auto"
+        >
+          Guardar como borrador
+        </Button>
+        <Button
+          type="submit"
+          name="intent"
+          value="publish"
+          class="w-full rounded-xl bg-primary-title px-5 py-3 font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-title-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-title/25 sm:w-auto"
+        >
+          Crear y publicar
+        </Button>
+      </div>
     )
   }
 </form>

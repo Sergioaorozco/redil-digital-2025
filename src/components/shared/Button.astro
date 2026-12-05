@@ -1,41 +1,70 @@
 ---
 interface Props {
   type?: "button" | "submit" | "reset";
+  variant?: "button" | "link";
   loading?: boolean;
   disabled?: boolean;
   class?: string;
   name?: string;
   value?: string;
+  href?: string;
 }
 
 const {
   type = "button",
+  variant = "button",
   loading = false,
   disabled = false,
   class: className = "",
   name,
   value,
+  href,
 } = Astro.props;
+
+const isInactive = disabled || loading;
+const isLink = variant === "link" && Boolean(href);
+const buttonClass = `inline-flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-70 ${className}`;
 ---
 
-<button
-  type={type}
-  name={name}
-  value={value}
-  disabled={disabled || loading}
-  aria-busy={loading}
-  data-loading={loading}
-  class={`inline-flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-70 ${className}`}
->
-  <span class="button-label"><slot /></span>
-  <span class="button-spinner" aria-hidden="true">
-    <svg class="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none">
-      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
-      <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V2C6.477 2 2 6.477 2 12h2Z" />
-    </svg>
-    <span class="sr-only">Cargando...</span>
-  </span>
-</button>
+{
+  isLink ? (
+    <a
+      href={isInactive ? undefined : href}
+      aria-disabled={isInactive}
+      aria-busy={loading}
+      data-loading={loading}
+      class:list={[buttonClass, isInactive && "pointer-events-none opacity-70"]}
+    >
+      <span class="button-label"><slot /></span>
+      <span class="button-spinner" aria-hidden="true">
+        <svg class="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+          <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V2C6.477 2 2 6.477 2 12h2Z" />
+        </svg>
+        <span class="sr-only">Cargando...</span>
+      </span>
+    </a>
+  ) : (
+    <button
+      type={type}
+      name={name}
+      value={value}
+      disabled={isInactive}
+      aria-busy={loading}
+      data-loading={loading}
+      class={buttonClass}
+    >
+      <span class="button-label"><slot /></span>
+      <span class="button-spinner" aria-hidden="true">
+        <svg class="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+          <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V2C6.477 2 2 6.477 2 12h2Z" />
+        </svg>
+        <span class="sr-only">Cargando...</span>
+      </span>
+    </button>
+  )
+}
 
 <style scoped>
   .button-spinner {
