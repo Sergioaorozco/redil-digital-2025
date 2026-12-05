@@ -31,22 +31,27 @@ const isSoon = event.date >= today && event.date <= soonLimit;
           "w-1 self-stretch shrink-0 rounded min-h-[40px]",
           isSoon ? "bg-green-600 animate-pulse" : "bg-yellow-600/40",
         ]}></span>
-      <div class="text-xs">
-        <div class="flex gap-2 items-center">
-          <h3 class="font-bold tracking-wider">{event.title}</h3>
-          {
-            event.status === "draft" && (
-              <span
-                data-draft-badge
-                class="mt-1 inline-flex w-fit items-center rounded-full bg-amber-500/15 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300"
-              >
-                Borrador
-              </span>
-            )
-          }
-        </div>
+      <section class="text-xs flex flex-col gap-4">
+        <article class="flex flex-col">
+          <div class="flex gap-2 items-center">
+            <h3 class="font-bold tracking-wider">{event.title}</h3>
+            {
+              event.status === "draft" && (
+                <span
+                  data-draft-badge
+                  class="mt-1 inline-flex w-fit items-center rounded-full bg-amber-500/15 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300"
+                >
+                  Borrador
+                </span>
+              )
+            }
+          </div>
+          <p class="text-muted-foreground text-pretty mt-1">
+            {event.description}
+          </p>
+        </article>
         <span>
-          <p class="text-muted-foreground font-bold capitalize mb-5">
+          <p class="text-muted-foreground font-bold capitalize">
             {
               event.date.toLocaleDateString(locale, {
                 day: "numeric",
@@ -60,11 +65,8 @@ const isSoon = event.date >= today && event.date <= soonLimit;
           <p class="text-muted-foreground text-pretty mt-1">
             Hora: {event.time}
           </p>
-          <p class="text-muted-foreground text-pretty mt-1">
-            {event.description}
-          </p>
         </span>
-      </div>
+      </section>
     </div>
   </div>
   {
