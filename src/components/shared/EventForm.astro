@@ -13,7 +13,8 @@ const values: EventFormValues = {
   title: "",
   description: "",
   startsAt: "",
-  endsAt: "",
+  recurrenceFrequency: "",
+  recurrenceUntil: "",
   ...initialValues,
 };
 ---
@@ -100,25 +101,45 @@ const values: EventFormValues = {
         type="datetime-local"
         name="startsAt"
         id="event-create-starts-at"
-        value={values.startsAt}
+       value={values.startsAt}
       />
     </div>
 
     <div class="flex flex-col gap-2">
       <label
-        for="event-create-ends-at"
+        for="event-create-recurrence-frequency"
         class="text-sm font-semibold text-foreground"
       >
-        Fecha y hora de finalización <span
+        Repetición <span
           class="font-normal text-muted-foreground">(opcional)</span
         >
       </label>
+      <select
+        class="w-full rounded-xl border-2 border-input bg-background px-4 py-3 text-foreground shadow-sm outline-none transition-colors focus:border-primary-title focus:ring-4 focus:ring-primary-title/15"
+        name="recurrenceFrequency"
+        id="event-create-recurrence-frequency"
+        value={values.recurrenceFrequency}
+      >
+        <option value="">No se repite</option>
+        <option value="daily">Cada día</option>
+        <option value="weekly">Cada semana</option>
+        <option value="monthly">Cada mes</option>
+      </select>
+    </div>
+
+    <div class="flex flex-col gap-2" data-recurrence-until-container>
+      <label
+        for="event-create-recurrence-until"
+        class="text-sm font-semibold text-foreground"
+      >
+        Repetir hasta
+      </label>
       <input
         class="w-full rounded-xl border-2 border-input bg-background px-4 py-3 text-foreground shadow-sm outline-none transition-colors focus:border-primary-title focus:ring-4 focus:ring-primary-title/15"
-        type="datetime-local"
-        name="endsAt"
-        id="event-create-ends-at"
-        value={values.endsAt}
+        type="date"
+        name="recurrenceUntil"
+        id="event-create-recurrence-until"
+        value={values.recurrenceUntil}
       />
     </div>
   </div>
@@ -177,6 +198,24 @@ const values: EventFormValues = {
   const submitButtons = form?.querySelectorAll<HTMLButtonElement>(
     'button[type="submit"]',
   );
+  const recurrenceFrequency = form?.querySelector<HTMLSelectElement>(
+    "#event-create-recurrence-frequency",
+  );
+  const recurrenceUntil = form?.querySelector<HTMLInputElement>(
+    "#event-create-recurrence-until",
+  );
+  const recurrenceUntilContainer = form?.querySelector<HTMLElement>(
+    "[data-recurrence-until-container]",
+  );
+
+  const syncRecurrenceFields = () => {
+    const isRecurring = Boolean(recurrenceFrequency?.value);
+    if (recurrenceUntil) recurrenceUntil.required = isRecurring;
+    recurrenceUntilContainer?.classList.toggle("hidden", !isRecurring);
+  };
+
+  recurrenceFrequency?.addEventListener("change", syncRecurrenceFields);
+  syncRecurrenceFields();
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();

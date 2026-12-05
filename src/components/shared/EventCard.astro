@@ -75,7 +75,7 @@ const isSoon = event.date >= today && event.date <= soonLimit;
     )
   }
   {
-    canManage && (
+    canManage && !event.isRecurringOccurrence && (
       <div class="flex gap-2 self-end sm:self-start shrink-0">
         <a
           href={`/miembros/eventos/${event.id}/edit`}

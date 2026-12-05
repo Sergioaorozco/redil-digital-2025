@@ -1,7 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import EventForm from "@/components/shared/EventForm.astro";
-import type { EventStatus } from "@/types/eventsTypes";
+import type { EventStatus, EventFormValues, RecurrenceFrequency } from "@/types/eventsTypes";
 import { actions } from "astro:actions";
 
 const { id } = Astro.params;
@@ -19,8 +19,10 @@ if (error || !event) {
   return Astro.redirect("/miembros/eventos");
 }
 
-const toDatetimeLocal = (timestamp: number | null) => {
-  if (timestamp === null) return "";
+const toDatetimeLocal = (timestamp: number | null | undefined) => {
+  if (timestamp === null || timestamp === undefined || !Number.isFinite(timestamp)) {
+    return "";
+  }
 
   return new Intl.DateTimeFormat("sv-SE", {
     timeZone: "America/Bogota",
@@ -35,13 +37,16 @@ const toDatetimeLocal = (timestamp: number | null) => {
     .replace(" ", "T");
 };
 
-const initialValues = {
+const initialValues: Partial<EventFormValues> = {
   id: event.id,
   status: event.status as EventStatus,
   title: event.title,
   description: event.description ?? "",
   startsAt: toDatetimeLocal(event.startsAt),
-  endsAt: toDatetimeLocal(event.endsAt),
+  recurrenceFrequency: (event.recurrenceFrequency ?? "") as RecurrenceFrequency | "",
+  recurrenceUntil: event.recurrenceUntil
+    ? toDatetimeLocal(event.recurrenceUntil).slice(0, 10)
+    : "",
 };
 ---
 

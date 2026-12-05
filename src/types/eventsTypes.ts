@@ -1,5 +1,6 @@
 export type EventId = string;
 export type EventStatus = "draft" | "published" | "cancelled" | "archived";
+export type RecurrenceFrequency = "daily" | "weekly" | "monthly";
 
 export interface Event {
   id?: EventId;
@@ -8,6 +9,7 @@ export interface Event {
   date: Date;
   time: string;
   status: EventStatus;
+  isRecurringOccurrence?: boolean;
 }
 
 export interface EventFormValues {
@@ -16,7 +18,8 @@ export interface EventFormValues {
   title: string;
   description: string;
   startsAt: string;
-  endsAt: string;
+  recurrenceFrequency: RecurrenceFrequency | "";
+  recurrenceUntil: string;
 }
 
 export interface UpdateEventInput {
@@ -24,7 +27,8 @@ export interface UpdateEventInput {
   title: string;
   description?: string;
   startsAt: number;
-  endsAt?: number;
+  recurrenceFrequency?: RecurrenceFrequency;
+  recurrenceUntil?: number;
 }
 
 export interface DeleteEventInput {

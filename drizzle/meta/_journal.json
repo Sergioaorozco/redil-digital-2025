@@ -15,6 +15,13 @@
       "when": 1796423644113,
       "tag": "0001_secret_blink",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796500000000,
+      "tag": "0002_add_event_recurrence",
+      "breakpoints": true
     }
   ]
 }

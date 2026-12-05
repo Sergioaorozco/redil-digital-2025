@@ -21,7 +21,8 @@ export async function updateEvent(
       title: input.title,
       description: input.description ?? null,
       startsAt: input.startsAt,
-      endsAt: input.endsAt ?? null,
+      recurrenceFrequency: input.recurrenceFrequency ?? null,
+      recurrenceUntil: input.recurrenceUntil ?? null,
       modifiedBy: userId,
       updatedAt: now,
     })

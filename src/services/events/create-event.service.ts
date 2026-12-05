@@ -5,7 +5,8 @@ export type CreateEventInput = {
     title: string;
     description?: string;
     startsAt: number;
-    endsAt?: number;
+    recurrenceFrequency?: "daily" | "weekly" | "monthly";
+    recurrenceUntil?: number;
     status: "draft" | "published";
 };
 
@@ -28,7 +29,8 @@ export async function createEvent(
             title: input.title,
             description: input.description ?? null,
             startsAt: input.startsAt,
-            endsAt: input.endsAt ?? null,
+            recurrenceFrequency: input.recurrenceFrequency ?? null,
+            recurrenceUntil: input.recurrenceUntil ?? null,
             status: input.status,
             createdBy: userId,
             modifiedBy: null,

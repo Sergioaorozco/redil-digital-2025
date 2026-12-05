@@ -19,26 +19,44 @@ const requiredTimestamp = z.preprocess(
   z.coerce.number().int().positive(),
 );
 
-const optionalTimestamp = z.preprocess(
-  datetimeToTimestamp,
+const optionalDateEndTimestamp = z.preprocess(
+  (value) => {
+    if (value === "" || value === undefined) return undefined;
+    if (typeof value !== "string") return value;
+
+    const date = new Date(`${value}T23:59:59-05:00`);
+    return Number.isNaN(date.getTime())
+      ? value
+      : Math.floor(date.getTime() / 1000);
+  },
   z.coerce.number().int().positive().optional(),
 );
+
+const recurrenceFrequency = z.enum(["daily", "weekly", "monthly"]).optional();
 
 const eventFields = {
   title: z.string().trim().min(1, "El Título es requerido"),
   description: z.string().trim().optional(),
   startsAt: requiredTimestamp,
-  endsAt: optionalTimestamp,
+  recurrenceFrequency,
+  recurrenceUntil: optionalDateEndTimestamp,
 };
 
 export const createEventIntent = z.enum(["draft", "publish"]);
 
-const validateDateRange = (data: { startsAt: number; endsAt?: number }) =>
-  data.endsAt === undefined || data.endsAt >= data.startsAt;
+const validateRecurrence = (data: {
+  startsAt: number;
+  recurrenceFrequency?: string;
+  recurrenceUntil?: number;
+}) =>
+  (!data.recurrenceFrequency && data.recurrenceUntil === undefined) ||
+  (Boolean(data.recurrenceFrequency) &&
+    data.recurrenceUntil !== undefined &&
+    data.recurrenceUntil >= data.startsAt);
 
 const dateRangeError = {
-  message: "Fecha finalización debe ser después de fecha de inicio",
-  path: ["endsAt"],
+  message: "La fecha de repetición debe ser posterior a la fecha de inicio",
+  path: ["recurrenceUntil"],
 };
 
 export const createEventInput = z
@@ -46,11 +64,11 @@ export const createEventInput = z
     ...eventFields,
     intent: createEventIntent.default("draft"),
   })
-  .refine(validateDateRange, dateRangeError);
+  .refine(validateRecurrence, dateRangeError);
 
 export const updateEventInput = z
   .object({
     id: z.string().uuid(),
     ...eventFields,
   })
-  .refine(validateDateRange, dateRangeError);
+  .refine(validateRecurrence, dateRangeError);
