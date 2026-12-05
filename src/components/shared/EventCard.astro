@@ -60,6 +60,25 @@ const isSoon = event.date >= today && event.date <= soonLimit;
           <p class="text-muted-foreground text-pretty mt-1">
             Hora: {event.time}
           </p>
+          {
+            event.recurrenceFrequency && (
+              <p class="text-muted-foreground text-pretty mt-1">
+                Se repite {event.recurrenceFrequency === "daily"
+                  ? "cada día"
+                  : event.recurrenceFrequency === "weekly"
+                    ? "cada semana"
+                    : "cada mes"}
+                {event.recurrenceUntil && (
+                  <> hasta {event.recurrenceUntil.toLocaleDateString(locale, {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "America/Bogota",
+                  })}</>
+                )}
+              </p>
+            )
+          }
           <p class="text-muted-foreground text-pretty mt-1">
             {event.description}
           </p>
@@ -75,7 +94,7 @@ const isSoon = event.date >= today && event.date <= soonLimit;
     )
   }
   {
-    canManage && !event.isRecurringOccurrence && (
+    canManage && (
       <div class="flex gap-2 self-end sm:self-start shrink-0">
         <a
           href={`/miembros/eventos/${event.id}/edit`}

@@ -9,7 +9,8 @@ export interface Event {
   date: Date;
   time: string;
   status: EventStatus;
-  isRecurringOccurrence?: boolean;
+  recurrenceFrequency?: RecurrenceFrequency;
+  recurrenceUntil?: Date;
 }
 
 export interface EventFormValues {
