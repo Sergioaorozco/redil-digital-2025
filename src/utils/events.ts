@@ -1,10 +1,11 @@
-import type { Event } from "@/types/eventsTypes";
+import type { Event, EventStatus } from "@/types/eventsTypes";
 
 type DatabaseEvent = {
     id: string;
     title: string;
     description: string | null;
     startsAt: number;
+    status: string;
 }
 
 const COLOMBIA_TIME_ZONE = "America/Bogota";
@@ -19,6 +20,7 @@ export function getUpcomingEvents(databseEvents: DatabaseEvent[]): Event[] {
                 id: event.id,
                 title: event.title,
                 description: event.description ?? "",
+                status: event.status as EventStatus,
                 date,
                 time: date.toLocaleTimeString("es-CO", {
                     timeZone: COLOMBIA_TIME_ZONE,

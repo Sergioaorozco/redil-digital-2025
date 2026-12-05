@@ -23,18 +23,38 @@ const values: EventFormValues = {
   method="post"
   id="create-event-form"
 >
+  <>
   {values.id && <input type="hidden" name="id" value={values.id} />}
-  <div class="flex flex-col gap-1">
-    <p class="text-sm font-semibold uppercase tracking-[0.16em] text-primary-title">
-      Detalles del evento
-    </p>
-    <p class="text-sm text-muted-foreground">
-      Completa la información para que la comunidad pueda encontrarlo fácilmente.
-    </p>
+
+  <div class="flex justify-between items-start">
+    <div class="flex flex-col gap-1">
+      <p
+        class="text-sm font-semibold uppercase tracking-[0.16em] text-primary-title"
+      >
+        Detalles del evento
+      </p>
+      <p class="text-sm text-muted-foreground">
+        Completa la información para que la comunidad pueda encontrarlo
+        fácilmente.
+      </p>
+    </div>
+    {
+      values.status === "draft" && (
+        <span
+          data-draft-badge
+          class="mt-1 inline-flex w-fit items-center rounded-full bg-amber-500/15 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300"
+        >
+          Borrador
+        </span>
+      )
+    }
   </div>
 
   <div class="flex flex-col gap-2">
-    <label for="event-create-title" class="text-sm font-semibold text-foreground">
+    <label
+      for="event-create-title"
+      class="text-sm font-semibold text-foreground"
+    >
       Título del evento
     </label>
     <input
@@ -49,20 +69,29 @@ const values: EventFormValues = {
   </div>
 
   <div class="flex flex-col gap-2">
-    <label for="event-create-description" class="text-sm font-semibold text-foreground">
-      Descripción <span class="font-normal text-muted-foreground">(opcional)</span>
+    <label
+      for="event-create-description"
+      class="text-sm font-semibold text-foreground"
+    >
+      Descripción <span class="font-normal text-muted-foreground"
+        >(opcional)</span
+      >
     </label>
     <textarea
       class="min-h-28 w-full resize-y rounded-xl border-2 border-input bg-background px-4 py-3 text-foreground shadow-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary-title focus:ring-4 focus:ring-primary-title/15 selection:bg-primary selection:text-primary-foreground"
       name="description"
       id="event-create-description"
       placeholder="Agrega detalles, lugar o indicaciones"
-    >{values.description}</textarea>
+      >{values.description}</textarea
+    >
   </div>
 
   <div class="grid gap-5 md:grid-cols-2">
     <div class="flex flex-col gap-2">
-      <label for="event-create-starts-at" class="text-sm font-semibold text-foreground">
+      <label
+        for="event-create-starts-at"
+        class="text-sm font-semibold text-foreground"
+      >
         Fecha y hora de inicio
       </label>
       <input
@@ -76,8 +105,13 @@ const values: EventFormValues = {
     </div>
 
     <div class="flex flex-col gap-2">
-      <label for="event-create-ends-at" class="text-sm font-semibold text-foreground">
-        Fecha y hora de finalización <span class="font-normal text-muted-foreground">(opcional)</span>
+      <label
+        for="event-create-ends-at"
+        class="text-sm font-semibold text-foreground"
+      >
+        Fecha y hora de finalización <span
+          class="font-normal text-muted-foreground">(opcional)</span
+        >
       </label>
       <input
         class="w-full rounded-xl border-2 border-input bg-background px-4 py-3 text-foreground shadow-sm outline-none transition-colors focus:border-primary-title focus:ring-4 focus:ring-primary-title/15"
@@ -92,13 +126,25 @@ const values: EventFormValues = {
   <!-- Different interfaces for Create/Edit Event -->
   {
     values.id ? (
-      <div class="flex justify-end border-t border-border pt-6">
+      <div class="flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:justify-end">
         <Button
           type="submit"
-          class="w-full rounded-xl bg-primary-title px-5 py-3 font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-title-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-title/25 sm:w-auto"
+          name="intent"
+          value="save"
+          class="w-full rounded-xl border-2 border-border bg-transparent px-5 py-3 font-semibold text-foreground transition-colors hover:border-primary-title/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-title/15 sm:w-auto"
         >
           {submitLabel}
         </Button>
+        {values.status === "draft" && (
+          <Button
+            type="submit"
+            name="intent"
+            value="publish"
+            class="w-full rounded-xl bg-primary-title px-5 py-3 font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-title-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-title/25 sm:w-auto"
+          >
+            Guardar y publicar
+          </Button>
+        )}
       </div>
     ) : (
       <div class="flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:justify-end">
@@ -152,9 +198,27 @@ const values: EventFormValues = {
     submitter.dataset.loading = "true";
     form.setAttribute("aria-busy", "true");
 
-    const { error } = isEditing
+    const result = isEditing
       ? await actions.updateEventAction(formData)
       : await actions.createEventAction(formData);
+    let error = result.error;
+
+    if (!error && isEditing && intent === "publish") {
+      const id = formData.get("id");
+
+      if (typeof id !== "string") {
+        toast.error("No se encontró el evento para publicar.");
+        submitButtons.forEach((button) => {
+          button.disabled = false;
+          button.dataset.loading = "false";
+        });
+        form.removeAttribute("aria-busy");
+        return;
+      } else {
+        const publishResult = await actions.publishEventAction({ id });
+        error = publishResult.error;
+      }
+    }
 
     if (error) {
       toast.error(error.message);

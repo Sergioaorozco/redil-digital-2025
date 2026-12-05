@@ -1,6 +1,7 @@
 import { loginUser, signOutAction, updatePasswordAction, updateProfileAction } from '@/actions/auth';
 import {
     archiveEventAction,
+    publishEventAction,
     createEventAction,
     getAllEventsAction,
     getEventByIdAction,
@@ -18,5 +19,6 @@ export const server = {
     getEventByIdAction,
     updateEventAction,
     archiveEventAction,
+    publishEventAction,
     getPublishedEventsAction
 }

@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import EventForm from "@/components/shared/EventForm.astro";
+import type { EventStatus } from "@/types/eventsTypes";
 import { actions } from "astro:actions";
 
 const { id } = Astro.params;
@@ -36,6 +37,7 @@ const toDatetimeLocal = (timestamp: number | null) => {
 
 const initialValues = {
   id: event.id,
+  status: event.status as EventStatus,
   title: event.title,
   description: event.description ?? "",
   startsAt: toDatetimeLocal(event.startsAt),

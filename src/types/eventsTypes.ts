@@ -1,4 +1,5 @@
 export type EventId = string;
+export type EventStatus = "draft" | "published" | "cancelled" | "archived";
 
 export interface Event {
   id?: EventId;
@@ -6,10 +7,12 @@ export interface Event {
   description?: string;
   date: Date;
   time: string;
+  status: EventStatus;
 }
 
 export interface EventFormValues {
   id?: EventId;
+  status?: EventStatus;
   title: string;
   description: string;
   startsAt: string;
