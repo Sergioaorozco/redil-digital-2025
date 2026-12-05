@@ -4,6 +4,8 @@ interface Props {
   loading?: boolean;
   disabled?: boolean;
   class?: string;
+  name?: string;
+  value?: string;
 }
 
 const {
@@ -11,11 +13,15 @@ const {
   loading = false,
   disabled = false,
   class: className = "",
+  name,
+  value,
 } = Astro.props;
 ---
 
 <button
   type={type}
+  name={name}
+  value={value}
   disabled={disabled || loading}
   aria-busy={loading}
   data-loading={loading}

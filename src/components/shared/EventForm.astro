@@ -23,9 +23,7 @@ const values: EventFormValues = {
   method="post"
   id="create-event-form"
 >
-  { values.id && (
-    <input type="hidden" name="id" value={values.id}   /> 
-  )}
+  {values.id && <input type="hidden" name="id" value={values.id} />}
   <input
     required
     class="selection:bg-primary selection:text-primary-foreground border-input py-4 bg-gray px-4"
@@ -60,10 +58,34 @@ const values: EventFormValues = {
     placeholder=""
     value={values.endsAt}
   />
-  <Button
-    type="submit"
-    class="min-w-24 bg-primary-title text-primary-foreground py-4 px-4 rounded-xl font-semibold"
-  >{submitLabel}</Button>
+  <!-- Different interfaces for Create/Edit Event -->
+  {
+    values.id ? (
+      <Button
+        type="submit"
+        class="min-w-24 bg-primary-title text-primary-foreground py-4 px-4 rounded-xl font-semibold"
+      >
+        {submitLabel}
+      </Button>
+    ) : (
+      <Button
+        type="submit"
+        name="intent"
+        value="publish"
+        class="min-w-24 bg-primary-title text-primary-foreground py-4 px-4 rounded-xl font-semibold"
+      >
+        Crear y publicar Evento
+      </Button>
+      <Button
+        type="submit"
+        name="intent"
+        value="draft"
+        class="min-w-24 bg-primary-title text-primary-foreground py-4 px-4 rounded-xl font-semibold"
+      >
+        Guardar como borrador
+      </Button>
+    )
+  }
 </form>
 
 <script>
@@ -71,20 +93,28 @@ const values: EventFormValues = {
   import { toast } from "sonner";
 
   const form = document.querySelector<HTMLFormElement>("#create-event-form");
-  const submitButton = form?.querySelector<HTMLButtonElement>(
+  const submitButtons = form?.querySelectorAll<HTMLButtonElement>(
     'button[type="submit"]',
   );
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    if (!submitButton) return;
+    const submitter = event.submitter as HTMLButtonElement | null;
+    if (!submitter || !submitButtons?.length) return;
 
     const formData = new FormData(form);
     const isEditing = Boolean(formData.get("id"));
+    const intent = submitter.value;
 
-    submitButton.disabled = true;
-    submitButton.dataset.loading = "true";
+    if (!isEditing && intent) {
+      formData.set("intent", intent);
+    }
+
+    submitButtons.forEach((button) => {
+      button.disabled = true;
+    });
+    submitter.dataset.loading = "true";
     form.setAttribute("aria-busy", "true");
 
     const { error } = isEditing
@@ -93,8 +123,10 @@ const values: EventFormValues = {
 
     if (error) {
       toast.error(error.message);
-      submitButton.disabled = false;
-      submitButton.dataset.loading = "false";
+      submitButtons.forEach((button) => {
+        button.disabled = false;
+        button.dataset.loading = "false";
+      });
       form.removeAttribute("aria-busy");
       return;
     }

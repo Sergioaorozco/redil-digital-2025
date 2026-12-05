@@ -6,6 +6,7 @@ export type CreateEventInput = {
     description?: string;
     startsAt: number;
     endsAt?: number;
+    status: "draft" | "published";
 };
 
 
@@ -28,7 +29,7 @@ export async function createEvent(
             description: input.description ?? null,
             startsAt: input.startsAt,
             endsAt: input.endsAt ?? null,
-            status: "draft",
+            status: input.status,
             createdBy: userId,
             modifiedBy: null,
             createdAt: now,

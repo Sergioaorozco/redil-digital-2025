@@ -10,7 +10,13 @@ export const createEventAction = defineAction({
     const { user } = await getValidSession(cookies);
 
     try {
-      const event = await createEvent(Input, user.uid);
+      const event = await createEvent(
+        {
+          ...Input,
+          status: Input.intent === "publish" ? "published" : "draft",
+        },
+        user.uid,
+      );
 
       return {
         success: true,

@@ -31,6 +31,8 @@ const eventFields = {
   endsAt: optionalTimestamp,
 };
 
+export const createEventIntent = z.enum(["draft", "publish"]);
+
 const validateDateRange = (data: { startsAt: number; endsAt?: number }) =>
   data.endsAt === undefined || data.endsAt >= data.startsAt;
 
@@ -40,7 +42,10 @@ const dateRangeError = {
 };
 
 export const createEventInput = z
-  .object(eventFields)
+  .object({
+    ...eventFields,
+    intent: createEventIntent.default("draft"),
+  })
   .refine(validateDateRange, dateRangeError);
 
 export const updateEventInput = z
