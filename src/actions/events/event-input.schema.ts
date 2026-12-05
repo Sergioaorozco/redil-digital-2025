@@ -21,7 +21,7 @@ const requiredTimestamp = z.preprocess(
 
 const optionalDateEndTimestamp = z.preprocess(
   (value) => {
-    if (value === "" || value === undefined) return undefined;
+    if (value === "" || value === null || value === undefined) return undefined;
     if (typeof value !== "string") return value;
 
     const date = new Date(`${value}T23:59:59-05:00`);
@@ -33,7 +33,7 @@ const optionalDateEndTimestamp = z.preprocess(
 );
 
 const recurrenceFrequency = z.preprocess(
-  (value) => (value === "" ? undefined : value),
+  (value) => (value === "" || value === null ? undefined : value),
   z.enum(["daily", "weekly", "monthly"]).optional(),
 );
 

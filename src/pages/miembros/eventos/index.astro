@@ -23,7 +23,7 @@ const events = getUpcomingEvents(data ?? []);
       ) : !events.length ? (
         <p>No hay eventos próximos por el momento.</p>
       ) : (
-        <ul>
+        <ul class="flex flex-col gap-2">
           {events.map((event) => (
             <li>
               <EventCard canManage={isLoggedIn} event={event} />
