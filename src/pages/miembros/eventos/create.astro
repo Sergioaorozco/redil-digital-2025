@@ -8,27 +8,3 @@ import Layout from "@/layouts/Layout.astro";
     <EventForm submitLabel="Crear Evento"></EventForm>
   </main>
 </Layout>
-
-
-<script>
-    import { actions } from "astro:actions";
-    import { toast } from "sonner";
-
-    const form = document.querySelector<HTMLFormElement>("#create-event-form");
-
-    form?.addEventListener("submit", async (event) => {
-        event.preventDefault();
-
-        const formData = new FormData(form);
-        const { error } = await actions.createEventAction(formData);
-
-        if (error) {
-            toast.error(error.message);
-            return;
-        }
-
-        toast.success("Evento creado exitosamente");
-        form.reset();
-    })
-
-</script>

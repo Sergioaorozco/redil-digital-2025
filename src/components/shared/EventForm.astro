@@ -1,5 +1,6 @@
 ---
 import type { EventFormValues } from "@/types/eventsTypes";
+import Button from "@/components/shared/Button.astro";
 
 interface Props {
   initialValues?: Partial<EventFormValues>;
@@ -59,9 +60,45 @@ const values: EventFormValues = {
     placeholder=""
     value={values.endsAt}
   />
-  <button
+  <Button
     type="submit"
     class="min-w-24 bg-primary-title text-primary-foreground py-4 px-4 rounded-xl font-semibold"
-    >{submitLabel}</button
-  >
+  >{submitLabel}</Button>
 </form>
+
+<script>
+  import { actions } from "astro:actions";
+  import { toast } from "sonner";
+
+  const form = document.querySelector<HTMLFormElement>("#create-event-form");
+  const submitButton = form?.querySelector<HTMLButtonElement>(
+    'button[type="submit"]',
+  );
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!submitButton) return;
+
+    const formData = new FormData(form);
+    const isEditing = Boolean(formData.get("id"));
+
+    submitButton.disabled = true;
+    submitButton.dataset.loading = "true";
+    form.setAttribute("aria-busy", "true");
+
+    const { error } = isEditing
+      ? await actions.updateEventAction(formData)
+      : await actions.createEventAction(formData);
+
+    if (error) {
+      toast.error(error.message);
+      submitButton.disabled = false;
+      submitButton.dataset.loading = "false";
+      form.removeAttribute("aria-busy");
+      return;
+    }
+
+    window.location.assign("/miembros/eventos");
+  });
+</script>

@@ -1,0 +1,42 @@
+---
+interface Props {
+  type?: "button" | "submit" | "reset";
+  loading?: boolean;
+  disabled?: boolean;
+  class?: string;
+}
+
+const {
+  type = "button",
+  loading = false,
+  disabled = false,
+  class: className = "",
+} = Astro.props;
+---
+
+<button
+  type={type}
+  disabled={disabled || loading}
+  aria-busy={loading}
+  data-loading={loading}
+  class={`inline-flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-70 ${className}`}
+>
+  <span class="button-label"><slot /></span>
+  <span class="button-spinner" aria-hidden="true">
+    <svg class="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none">
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+      <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V2C6.477 2 2 6.477 2 12h2Z" />
+    </svg>
+    <span class="sr-only">Cargando...</span>
+  </span>
+</button>
+
+<style scoped>
+  .button-spinner {
+    display: none;
+  }
+
+  button[data-loading="true"] .button-spinner {
+    display: inline-flex;
+  }
+</style>
