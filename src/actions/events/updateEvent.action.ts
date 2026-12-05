@@ -17,7 +17,8 @@ export const updateEventAction = defineAction({
         success: true,
         event,
       };
-    } catch {
+    } catch (error) {
+      console.error("Failed to update event", error);
       throw new ActionError({
         code: "INTERNAL_SERVER_ERROR",
         message: "No fue posible actualizar el evento.",

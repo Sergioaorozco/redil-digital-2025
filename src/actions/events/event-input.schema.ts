@@ -32,7 +32,10 @@ const optionalDateEndTimestamp = z.preprocess(
   z.coerce.number().int().positive().optional(),
 );
 
-const recurrenceFrequency = z.enum(["daily", "weekly", "monthly"]).optional();
+const recurrenceFrequency = z.preprocess(
+  (value) => (value === "" ? undefined : value),
+  z.enum(["daily", "weekly", "monthly"]).optional(),
+);
 
 const eventFields = {
   title: z.string().trim().min(1, "El Título es requerido"),

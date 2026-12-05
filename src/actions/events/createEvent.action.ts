@@ -22,7 +22,8 @@ export const createEventAction = defineAction({
         success: true,
         event,
       }
-    } catch {
+    } catch (error) {
+      console.error("Failed to create event", error);
       throw new ActionError({
         code: "INTERNAL_SERVER_ERROR",
         message: "Hubo un error al crear el Evento."
